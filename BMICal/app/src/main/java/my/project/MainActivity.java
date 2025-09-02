@@ -16,6 +16,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 import java.text.DecimalFormat;
 import android.content.Intent;
+import android.widget.Toast;   // ← 新增
 
 public class MainActivity extends AppCompatActivity
 {
@@ -36,6 +37,39 @@ public class MainActivity extends AppCompatActivity
 
         Button button = (Button)findViewById(R.id.button);
         button.setOnClickListener(calcBMI);
+
+        // 生命週期 Toast
+        Toast.makeText(this, "MainActivity onCreate()", Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        Toast.makeText(this, "MainActivity onStart()", Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Toast.makeText(this, "MainActivity onResume()", Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        Toast.makeText(this, "MainActivity onPause()", Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        Toast.makeText(this, "MainActivity onStop()", Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        Toast.makeText(this, "MainActivity onDestroy()", Toast.LENGTH_SHORT).show();
     }
 
     @Override
@@ -56,7 +90,6 @@ public class MainActivity extends AppCompatActivity
         {
             Intent intent = new Intent();
             intent.setClass(MainActivity.this, ResultActivity.class);
-
             startActivity(intent);
         }
 
