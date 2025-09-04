@@ -9,9 +9,4 @@
         android:orderInCategory="100"
         android:showAsAction="ifRoom"
         android:title="土司!" />
-
-    <item android:id="@+id/new_activity"
-        android:orderInCategory="100"
-        android:showAsAction="ifRoom"
-        android:title="新畫面" />
 </menu>
